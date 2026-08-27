@@ -746,14 +746,17 @@ downloads:
   calico_crds:
     file: true
     enabled: "{{ kube_network_plugin == 'calico' and calico_datastore == 'kdd' }}"
-    dest: "{{ local_release_dir }}/calico-{{ calico_version }}-kdd-crds/crds.yaml"
+    dest: "{{ local_release_dir }}/calico-{{ calico_version }}-kdd-crds/calico-{{ calico_version }}.tar.gz"
     checksum: "{{ calico_crds_checksums.no_arch[calico_version] }}"
     url: "{{ calico_crds_download_url }}"
+    unarchive: true
+    unarchive_extra_opts:
+      - --strip-components=2
+      - calico-{{ calico_version }}/manifests/crds.yaml
     owner: "root"
     mode: "0755"
     groups:
       - kube_control_plane
-
   kube_ovn:
     enabled: "{{ kube_network_plugin == 'kube-ovn' }}"
     container: true

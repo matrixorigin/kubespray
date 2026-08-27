@@ -100,6 +100,9 @@
     - kubeadm_already_run is not defined or not kubeadm_already_run.stat.exists
 
 - name: Wait for new control plane nodes to be Ready
+  # During a resumed bootstrap after kubeadm has run but before CNI is installed,
+  # nodes remain NotReady with NetworkPluginNotReady. Do not block the CNI phase.
+  failed_when: false
   when: kubeadm_already_run.stat.exists
   run_once: true
   command: >
